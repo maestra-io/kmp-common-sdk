@@ -4,6 +4,7 @@ Pod::Spec.new do |s|
     s.summary      = 'Maestra KMP Common framework (Local)'
     s.homepage     = 'https://github.com/maestra-io/kmp-common-sdk'
     s.author       = { "Maestra" => "support@maestra.io" }
+    s.license      = { :type => "Proprietary", :file => "LICENSE" }
     
     s.source       = { :git => 'https://github.com/maestra-io/kmp-common-sdk.git', :tag => s.version.to_s }
     

@@ -112,6 +112,13 @@ mavenPublishing {
         name.set("Maestra Common SDK")
         description = "Maestra Common SDK"
         url = "https://github.com/maestra-io/kmp-common-sdk"
+        licenses {
+            license {
+                name = "Maestra SDK License"
+                url = "https://github.com/maestra-io/kmp-common-sdk/blob/main/LICENSE"
+                distribution = "repo"
+            }
+        }
         developers {
             developer {
                 id = "Maestra"
