@@ -1,0 +1,3 @@
+package io.maestra.mobile_sdk.utils
+
+internal expect fun getSystemNanoTime(): Long

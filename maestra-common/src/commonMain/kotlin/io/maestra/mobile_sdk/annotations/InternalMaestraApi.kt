@@ -1,0 +1,13 @@
+package io.maestra.mobile_sdk.annotations
+
+@Target(
+    AnnotationTarget.CLASS,
+    AnnotationTarget.TYPEALIAS,
+    AnnotationTarget.FUNCTION,
+    AnnotationTarget.PROPERTY
+)
+@RequiresOptIn(
+    message = "Internal API. Use only inside Maestra SDK.",
+    level = RequiresOptIn.Level.WARNING
+)
+public annotation class InternalMaestraApi
