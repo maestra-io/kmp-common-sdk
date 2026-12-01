@@ -17,6 +17,11 @@ version = providers.gradleProperty("SDK_VERSION_NAME").get()
 println("maestra-common version: $version")
 
 kotlin {
+    // Pin implicit stdlib/kotlin-test to the catalog stdlib (the API floor below), not the compiler version.
+    // Read via the library alias: android-sdk builds this module with its own catalog, which has no kotlinStdlib version.
+    val stdlib = libs.kotlin.stdlib.get()
+    coreLibrariesVersion = checkNotNull(stdlib.version)
+
     androidTarget {
         compilations.all {
             compileTaskProvider.configure {
@@ -44,6 +49,14 @@ kotlin {
     }
 
     sourceSets {
+        // Emit Kotlin 1.9 metadata so apps on Kotlin 1.8/1.9 (e.g. RN 0.73/0.74) can read the published artifacts.
+        // languageSettings rather than kotlin { compilerOptions }: android-sdk builds this module with KGP 1.9.
+        all {
+            languageSettings {
+                languageVersion = "1.9"
+                apiVersion = "1.9"
+            }
+        }
         commonMain.dependencies {
             implementation(libs.kotlin.stdlib)
         }
